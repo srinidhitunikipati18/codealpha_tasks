@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: taskflow-project-management
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm --prefix server install --omit=dev && npm --prefix client install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false
